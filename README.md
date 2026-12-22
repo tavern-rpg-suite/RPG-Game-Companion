@@ -4,7 +4,7 @@
 
 An extension for SillyTavern that allows your AI companions to play real, interactive games with you. Matches are played move-by-move, in-character, and feature reactive commentary tailored to your companion's personality and mood.
 
-**Version 1.5.2**
+**Version 1.5.3**
 
 ---
 
@@ -26,7 +26,8 @@ You can easily select and play any of the following interactive games from the m
 
 ## ✨ Features
 
-* 🎭 **Hidden Dispositions** — Before a match, the AI secretly determines its approach based on the character's personality and the current mood (e.g., playing fair, letting you win, or subtly cheating).
+* 🎭 **Hidden Dispositions (balanced)** — Before a match, the AI secretly determines its approach based on the character's personality and the current mood (playing fair, subtly cheating, or going easy). Even with warm relationships, companions won't constantly throw games back-to-back — they keep matches engaging and playfully competitive.
+* ♟️ **Smarter Chess & Smooth Controls** — Skilled characters look ahead for mates, captures, and hanging pieces in Chess. Selecting chess pieces, Poker cards, or Spin-the-Bottle modes updates cleanly in place without replaying animations, and settings feature rounded dark dropdowns and styled number steppers.
 * 💬 **Dynamic Commentary** — Opponents will cheer, react, or banter throughout the game in their own in-character voice.
 * 🧠 **Context Awareness** — The extension reads your recent chat messages to ensure the companion's attitude matches the current state of your story.
 * 🕹️ **One-Tap Launcher** — Access the game menu instantly inside any chat via a floating gamepad button.
@@ -36,7 +37,7 @@ You can easily select and play any of the following interactive games from the m
 
 ## 📦 Installation
 
-1. Copy the `RPG Game Companion` folder into your SillyTavern extensions directory:
+1. Copy the `RPG-Game-Companion` folder into your SillyTavern extensions directory:
    ```
    SillyTavern/data/<user>/extensions/
    ```

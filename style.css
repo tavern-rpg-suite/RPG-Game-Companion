@@ -32,7 +32,7 @@
 #rpg-game-modal {
     position: fixed;
     top: 8vh;
-    left: calc(50vw - 480px);
+    left: max(2vw, calc(50vw - 480px));
     width: 960px;
     max-width: 96%;
     height: 640px;
@@ -390,3 +390,174 @@
 .rpg-game-settings .tsx-subframe > .inline-drawer-header .inline-drawer-icon { font-size: 1em; opacity: .65; }
 .rpg-game-settings .tsx-subframe > .inline-drawer-content { padding: 0 10px 10px; }
 .rpg-game-settings .tsx-subframe .tsx-frame { background: rgba(0, 0, 0, .08); }
+
+/* ============================================================
+   ROUNDED DROPDOWNS & NUMBER STEPPERS (1.5.3)
+   Dark warm-slate/gold controls matching the suite drawers.
+   ============================================================ */
+.rpg-game-settings .rpggc-row { justify-content: space-between; gap: 10px; }
+.rpg-game-settings .rpggc-row > label { flex: 1; min-width: 0; }
+.rpg-game-settings .rpggc-row > .rpggc-numwrap { flex: 0 0 80px; width: 80px; margin-left: auto; }
+
+.rpg-game-settings select:not([multiple]):not([size]) {
+    appearance: none; -webkit-appearance: none;
+    border-radius: 7px;
+    border: 1px solid rgba(199, 154, 46, .42);
+    background-color: rgba(24, 22, 20, .88);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23e6cf86' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 1.6L5 4.8L8.8 1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    background-size: 9px 6px;
+    color: #f4ecda;
+    padding: 5px 28px 5px 10px;
+    min-height: 30px;
+    min-width: 112px;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.rpg-game-settings select:not([multiple]):not([size]):hover { border-color: rgba(230, 207, 134, .72); }
+.rpg-game-settings select:not([multiple]):not([size]):focus-visible,
+.rpg-game-settings select:not([multiple]):not([size])[data-rpggc-open="1"] {
+    outline: none;
+    border-color: #c79a2e;
+    box-shadow: 0 0 0 2px rgba(199, 154, 46, .28);
+}
+.rpg-game-settings select:not([multiple]):not([size])[data-rpggc-open="1"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23f6e4aa' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 4.4L5 1.2L8.8 4.4'/%3E%3C/svg%3E");
+}
+
+/* solid dark rounded dropdown popover */
+.rpggc-pick {
+    position: fixed;
+    z-index: 100090;
+    box-sizing: border-box;
+    padding: 5px;
+    overflow-y: auto;
+    border-radius: 10px;
+    background: #1a1816;
+    border: 1px solid rgba(199, 154, 46, .48);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .56), 0 0 0 1px rgba(255, 255, 255, .04) inset;
+    color: #f4ecda;
+    font-size: 13px;
+    line-height: 1.3;
+    transform-origin: top center;
+    animation: rpggc-pick-in .14s cubic-bezier(.2, .9, .3, 1) both;
+}
+.rpggc-pick.up { transform-origin: bottom center; }
+.rpggc-pick.closing { animation: rpggc-pick-out .14s ease forwards; pointer-events: none; }
+@keyframes rpggc-pick-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rpggc-pick-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-3px) scale(.98); } }
+
+.rpggc-pick-group {
+    padding: 6px 10px 3px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #e6cf86;
+    opacity: .9;
+}
+.rpggc-pick-opt {
+    position: relative;
+    padding: 7px 26px 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    user-select: none;
+    color: #f4ecda;
+    transition: background-color .1s ease, color .1s ease;
+    word-break: break-word;
+}
+.rpggc-pick-opt.in { padding-left: 16px; }
+.rpggc-pick-opt.hot { background: rgba(255, 255, 255, .08); color: #ffffff; }
+.rpggc-pick-opt.sel { background: rgba(199, 154, 46, .24); color: #fcf6e6; font-weight: 600; }
+.rpggc-pick-opt.sel::after {
+    content: "";
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    width: 6px;
+    height: 10px;
+    margin-top: -6px;
+    border-right: 2px solid #e6cf86;
+    border-bottom: 2px solid #e6cf86;
+    transform: rotate(40deg);
+}
+.rpggc-pick-opt.off { opacity: .45; cursor: not-allowed; }
+.rpggc-pick::-webkit-scrollbar { width: 7px; }
+.rpggc-pick::-webkit-scrollbar-thumb { background: rgba(199, 154, 46, .45); border-radius: 4px; }
+.rpggc-pick::-webkit-scrollbar-track { background: transparent; }
+
+/* styled number steppers (hide native white spin buttons) */
+.rpggc-numwrap {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+.rpggc-numwrap > input[type="number"] {
+    width: 100% !important;
+    min-width: 0;
+    max-width: none !important;
+    box-sizing: border-box;
+    padding-right: 24px !important;
+    margin: 0 !important;
+    text-align: center;
+    border-radius: 7px;
+    border: 1px solid rgba(199, 154, 46, .40);
+    background: rgba(24, 22, 20, .88);
+    color: #f4ecda;
+    min-height: 30px;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+.rpggc-numwrap > input[type="number"]:focus-visible {
+    outline: none;
+    border-color: #c79a2e;
+    box-shadow: 0 0 0 2px rgba(199, 154, 46, .28);
+}
+.rpggc-numwrap > input[type="number"]::-webkit-outer-spin-button,
+.rpggc-numwrap > input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.rpggc-spinners {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    width: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border-radius: 0 5px 5px 0;
+    overflow: hidden;
+}
+.rpggc-spin-btn {
+    flex: 1 1 50%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: rgba(199, 154, 46, .14);
+    color: #e6cf86;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    line-height: 1;
+    transition: background-color .1s ease, color .1s ease;
+}
+.rpggc-spin-btn:hover { background: rgba(199, 154, 46, .30); color: #fcf6e6; }
+.rpggc-spin-btn:active { background: rgba(199, 154, 46, .44); }
+.rpggc-spin-btn svg { pointer-events: none; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+    .rpg-card,
+    .rpg-pig-die,
+    .rpg-bt-bottle,
+    .rpggc-pick,
+    .rpggc-pick-opt,
+    .rpggc-spin-btn,
+    .rpg-game-settings select:not([multiple]):not([size]) {
+        animation: none !important;
+        transition: none !important;
+    }
+}
